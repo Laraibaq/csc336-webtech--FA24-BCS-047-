@@ -1,0 +1,25 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+const config = require("config");
+const logger = require("./middlewares/logger");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+app.use(logger);
+
+mongoose
+  .connect(config.get("mongoURI"))
+  .then(function () { console.log("MongoDB connected"); })
+  .catch(function (err) { console.error("MongoDB connection error:", err.message); });
+
+app.get("/api/health", function (req, res) {
+  res.json({ status: "ok" });
+});
+
+const PORT = config.get("port");
+app.listen(PORT, function () {
+  console.log("Server running on http://localhost:" + PORT);
+});
