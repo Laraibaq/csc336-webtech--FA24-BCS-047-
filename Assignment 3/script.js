@@ -1,9 +1,11 @@
 const productGrid = document.querySelector("#product-grid");
+let allProducts = [];
 
 async function loadProducts() {
   try {
     const response = await fetch("products.json");
     const products = await response.json();
+    allProducts = products;
     renderProducts(products);
   } catch (error) {
     console.error("Could not load products:", error);
@@ -28,5 +30,15 @@ function renderProducts(products) {
       </article>`;
   }).join("");
 }
+
+productGrid.addEventListener("click", function (event) {
+  if (!event.target.classList.contains("add-to-cart-btn")) return;
+
+  const id = Number(event.target.dataset.id);
+  const product = allProducts.find(function (p) {
+    return p.id === id;
+  });
+  addToCart(product);
+});
 
 loadProducts();

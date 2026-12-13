@@ -168,3 +168,57 @@ a {
   border: 1px solid #ccc;
   border-radius: 4px;
 }
+
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-name {
+  flex: 1;
+}
+
+.cart-total {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-top: 16px;
+}
+
+.checkout-link {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.checkout-form {
+  max-width: 480px;
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+.error {
+  color: #c00;
+  font-size: 0.9rem;
+  margin: 4px 0 0;
+}
+
+.success {
+  color: green;
+  margin-top: 12px;
+}
