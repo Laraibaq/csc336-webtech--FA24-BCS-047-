@@ -1,3 +1,5 @@
+const API_URL = "http://localhost:5001/api";
+
 let cart = [];
 
 function loadCart() {
@@ -21,13 +23,13 @@ function addToCart(product) {
   loadCart();
 
   const existing = cart.find(function (item) {
-    return item.id === product.id;
+    return item.id === product._id;
   });
 
   if (existing) {
     existing.qty++;
   } else {
-    cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: 1 });
+    cart.push({ id: product._id, name: product.name, price: product.price, image: product.image, qty: 1 });
   }
 
   saveCart();
@@ -68,7 +70,7 @@ if (cartItems) {
     const action = event.target.dataset.action;
     if (!action) return;
 
-    const id = Number(event.target.dataset.id);
+    const id = event.target.dataset.id;
     const item = cart.find(function (i) {
       return i.id === id;
     });

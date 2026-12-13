@@ -3,12 +3,14 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const config = require("config");
 const logger = require("./middlewares/logger");
-
+const productRoutes = require("./routes/products");
+    
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use(logger);
+app.use("/api/products", productRoutes);
 
 mongoose
   .connect(config.get("mongoURI"))
