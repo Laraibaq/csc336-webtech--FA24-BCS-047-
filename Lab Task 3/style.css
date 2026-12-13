@@ -1,0 +1,59 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.drill {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+}
+
+#quantity {
+  min-width: 32px;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.search-box {
+  width: 100%;
+  padding: 8px;
+  font-size: 1rem;
+  border: 1px solid #999;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.results {
+  margin-top: 16px;
+  padding-left: 20px;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.message {
+  margin-top: 8px;
+  min-height: 1.2em;
+}
+
+.valid {
+  color: green;
+}
+
+.invalid {
+  color: #c00;
+}
