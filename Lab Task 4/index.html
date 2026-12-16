@@ -1,0 +1,46 @@
+<!-- Laraib Qadeer - FA24-BCS-047 - Lab Task 4 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Task 4 - Products</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #222; }
+    #product-list { display: flex; flex-wrap: wrap; gap: 16px; }
+    .card { width: 220px; border: 1px solid #ddd; border-radius: 6px; padding: 16px; }
+    .card h2 { font-size: 18px; margin: 0 0 8px; }
+    .price { color: darkred; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+  <div id="product-list"></div>
+
+  <script>
+    const list = document.querySelector("#product-list");
+
+    async function loadProducts() {
+      try {
+        const response = await fetch("http://localhost:5002/api/products");
+        if (!response.ok) {
+          throw new Error("Server error " + response.status);
+        }
+        const products = await response.json();
+        list.innerHTML = products.map(function (product) {
+          return `
+            <div class="card">
+              <h2>${product.name}</h2>
+              <p>${product.description}</p>
+              <p class="price">Rs. ${product.price.toLocaleString("en-US")}</p>
+            </div>`;
+        }).join("");
+      } catch (error) {
+        list.innerHTML = "<p>Could not load products.</p>";
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
