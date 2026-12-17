@@ -1,6 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const cors = require("cors");
+const cors = require("cors");//permission helper
 const config = require("config");
 const logger = require("./middlewares/logger");
 const productRoutes = require("./routes/products");
@@ -18,7 +18,7 @@ mongoose
   .catch(function (err) { console.error("MongoDB connection error:", err.message); });
 
 app.get("/api/health", function (req, res) {
-  res.json({ status: "ok" });
+  res.json({ status: "ok" });//check if server is running
 });
 
 const PORT = config.get("port");

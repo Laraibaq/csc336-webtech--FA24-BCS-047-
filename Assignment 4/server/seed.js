@@ -8,7 +8,7 @@ for (let i = 1; i <= 8; i++) {
     name: "Product " + i,
     description: "A comfortable everyday item made from soft fabric.",
     price: 1500 + i * 500,
-    image: "https://placehold.co/300x300"
+    image: "images/p" + i + ".jpg"
   });
 }
 
